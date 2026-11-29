@@ -7,7 +7,7 @@ export const portfolio = [
         {
           slug: 'podcast-production', title: 'Podcast Studio Production',
           image:
-            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop',
+            '/podcast-hero.png',
         },
         {
           slug: 'commercial-campaign', title: 'Commercial Ad Campaign',
@@ -49,8 +49,8 @@ export function PortfolioPage() {
         {!missing && <>
           <p className="mt-5 text-lg text-zinc-600 max-w-2xl">{project?.client || descriptions[categorySlug]}</p>
           <div className="relative mt-10 rounded-[2rem] overflow-hidden">
-            <img src={project?.image || category.image} alt={project ? project.title : "Illustrative category cover"} className="w-full h-[280px] md:h-[480px] object-cover" />
-            {!project && <span className="absolute bottom-4 right-4 bg-black/70 text-white text-xs px-3 py-2 rounded-full">Illustrative cover</span>}
+            <img src={project?.image || category.image} alt={project ? project.title : categorySlug === "podcast-production" ? "Evoke Films podcast studio recording" : "Illustrative category cover"} className="w-full h-[280px] md:h-[480px] object-cover" />
+            {!project && categorySlug !== "podcast-production" && <span className="absolute bottom-4 right-4 bg-black/70 text-white text-xs px-3 py-2 rounded-full">Illustrative cover</span>}
           </div>
           {project ? <section className="py-12 space-y-8">
             {project.youtubeId && <iframe className="w-full aspect-video rounded-2xl" src={"https://www.youtube-nocookie.com/embed/" + project.youtubeId} title={project.title} allowFullScreen loading="lazy" />}
