@@ -1,8 +1,10 @@
+import { portfolio, PortfolioPage } from "./PortfolioPage";
 import { useState, useRef } from "react";
 
 export default function EvokeFilmsServicesWebsite() {
   const [status, setStatus] = useState("idle");
   const busy = useRef(false);
+  if (window.location.pathname.startsWith("/projects/")) return <PortfolioPage />;
   const services = [
     {
       title: 'Commercial Films',
@@ -179,26 +181,11 @@ export default function EvokeFilmsServicesWebsite() {
     </div>
 
     <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
-      {[
-        {
-          title: 'Restaurant Launch Film',
-          image:
-            'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop',
-        },
-        {
-          title: 'Podcast Studio Production',
-          image:
-            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop',
-        },
-        {
-          title: 'Commercial Ad Campaign',
-          image:
-            'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
-        },
-      ].map((project) => (
-        <div
+      {portfolio.map((project) => (
+        <a
+          href={`/projects/${project.slug}`}
           key={project.title}
-          className={`group relative rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] ${
+          className={`block group relative rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] ${
   project.title === 'Podcast Studio Production'
     ? 'h-[500px] lg:-mt-8'
     : 'h-[420px]'
@@ -224,7 +211,7 @@ export default function EvokeFilmsServicesWebsite() {
     <span className="group-hover:translate-x-1 transition">→</span>
   </div>
 </div>
-        </div>
+        </a>
       ))}
     </div>
   </div>
