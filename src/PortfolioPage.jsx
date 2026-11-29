@@ -12,7 +12,7 @@ export const portfolio = [
         {
           slug: 'commercial-campaign', title: 'Commercial Ad Campaign',
           image:
-            'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
+            '/commercial-ad-campaign.png',
         },
       ];
 
