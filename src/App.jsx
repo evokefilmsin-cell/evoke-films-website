@@ -329,20 +329,32 @@ export default function EvokeFilmsServicesWebsite() {
   data-netlify="true"
   className="space-y-5"
   onSubmit={async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const form = e.target;
-    const data = new FormData(form);
+  const form = e.currentTarget;
+  const data = new FormData(form);
 
-    await fetch("/", {
+  try {
+    const response = await fetch("/", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
       body: new URLSearchParams(data).toString(),
     });
 
+    if (!response.ok) {
+      throw new Error(`Submission failed: ${response.status}`);
+    }
+
     alert("Inquiry sent successfully!");
     form.reset();
-  }}
+
+  } catch (error) {
+    console.error(error);
+    alert("Unable to send inquiry. Please try again.");
+  }
+}}
 >
   <input type="hidden" name="form-name" value="contact" />
 <input type="hidden" name="subject" value="New Evoke Films Inquiry" />
