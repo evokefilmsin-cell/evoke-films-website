@@ -1,4 +1,8 @@
+import { useState, useRef } from "react";
+
 export default function EvokeFilmsServicesWebsite() {
+  const [status, setStatus] = useState("idle");
+  const busy = useRef(false);
   const services = [
     {
       title: 'Commercial Films',
@@ -34,12 +38,7 @@ export default function EvokeFilmsServicesWebsite() {
 
   return (
   <>
-    <form name="contact" data-netlify="true" hidden>
-  <input type="hidden" name="form-name" value="contact" />
-  <input type="text" name="name" />
-  <input type="email" name="email" />
-  <textarea name="message"></textarea>
-</form>
+
 
     <div className="min-h-screen bg-[#f8f5f4] text-black">
       {/* Hero */}
@@ -323,85 +322,50 @@ export default function EvokeFilmsServicesWebsite() {
 
       <div className="relative bg-white rounded-[2.5rem] border border-black/10 p-8 md:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.08)] overflow-hidden">
   <div className="absolute top-0 right-0 w-40 h-40 bg-red-500/10 blur-[80px] rounded-full" />
-        <form
-  name="contact"
-  method="POST"
-  data-netlify="true"
-  className="space-y-5"
-  onSubmit={async (e) => {
-  e.preventDefault();
-
-  const form = e.currentTarget;
-  const data = new FormData(form);
-
-  try {
-    const response = await fetch("/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams(data).toString(),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Submission failed: ${response.status}`);
-    }
-
-    alert("Inquiry sent successfully!");
-    form.reset();
-
-  } catch (error) {
-    console.error(error);
-    alert("Unable to send inquiry. Please try again.");
-  }
-}}
->
-  <input type="hidden" name="form-name" value="contact" />
-<input type="hidden" name="subject" value="New Evoke Films Inquiry" />
-  <div>
-    <label className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">
-      Name
-    </label>
-    <input
-      type="text"
-      name="name"
-      placeholder="Your Name"
-      required
-      className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition"
-    />
-  </div>
-
-  <div>
-    <label className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">
-      Email
-    </label>
-    <input
-      type="email"
-      name="email"
-      placeholder="Email Address"
-      required
-      className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition"
-    />
-  </div>
-
-  <div>
-    <label className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">
-      Project Details
-    </label>
-    <textarea
-      name="message"
-      placeholder="Tell us about your project"
-      rows="5"
-      required
-      className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition resize-none"
-    />
-  </div>
-
-  <button
-  type="submit">
-  Send Inquiry
-</button>
-</form>
+        {status === "success" ? (
+          <div className="relative text-center py-8 space-y-5" role="status">
+            <div className="mx-auto w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-3xl" aria-hidden="true">✓</div>
+            <h3 className="text-3xl font-bold">Thank you for reaching out!</h3>
+            <p className="text-zinc-500 leading-7">Your enquiry has been received. Our team will get in touch with you shortly to discuss your project.</p>
+            <button type="button" onClick={() => setStatus("idle")} className="w-full rounded-full bg-red-500 hover:bg-red-400 text-white py-4 font-semibold transition disabled:opacity-60">Send Another Inquiry</button>
+            <p className="font-bold"><span className="text-red-500">EVOKE</span>FILMS</p>
+            <p className="text-sm text-zinc-500">Connect. Create. Collaborate.</p>
+          </div>
+        ) : (
+          <form name="contact" method="POST" className="relative space-y-5" aria-busy={status === "sending"} onSubmit={async (e) => {
+            e.preventDefault();
+            if (busy.current) return;
+            busy.current = true;
+            const form = e.currentTarget;
+            const data = new FormData(form);
+            setStatus("sending");
+            try {
+              const response = await fetch("/", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(data).toString(),
+              });
+              if (!response.ok) throw new Error("Submission failed");
+              form.reset();
+              setStatus("success");
+            } catch {
+              setStatus("error");
+            } finally {
+              busy.current = false;
+            }
+          }}>
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="subject" value="New Evoke Films Inquiry" />
+            <div hidden><label>Leave empty<input name="bot-field" tabIndex={-1} autoComplete="off" /></label></div>
+            <div><label htmlFor="contact-name" className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">Name</label><input id="contact-name" name="name" autoComplete="name" placeholder="Your Name" required className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition" /></div>
+            <div><label htmlFor="contact-email" className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">Email</label><input id="contact-email" type="email" name="email" autoComplete="email" placeholder="Email Address" required className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition" /></div>
+            <div><label htmlFor="contact-phone" className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">Phone (optional)</label><input id="contact-phone" type="tel" name="phone" autoComplete="tel" placeholder="Your Phone Number" className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition" /></div>
+            <div><label htmlFor="contact-service" className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">Service</label><select id="contact-service" name="service" defaultValue="" required className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition bg-white"><option value="" disabled>Select a service</option>{services.map(service => <option key={service.title}>{service.title}</option>)}<option>Photography</option><option>Videography</option><option>Digital Marketing</option><option>Other / Multiple Services</option></select></div>
+            <div><label htmlFor="contact-message" className="block text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">Project Details</label><textarea id="contact-message" name="message" placeholder="Tell us about your project" rows="5" required className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-red-500 transition resize-none" /></div>
+            {status === "error" && <p role="alert" className="text-sm text-red-600">Unable to send your enquiry. Please try again or contact us by email.</p>}
+            <button type="submit" disabled={status === "sending"} className="w-full rounded-full bg-red-500 hover:bg-red-400 text-white py-4 font-semibold transition disabled:opacity-60">{status === "sending" ? "Sending..." : "Send Inquiry"}</button>
+          </form>
+        )}
       </div>
     </div>
   </div>
