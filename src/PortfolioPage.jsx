@@ -48,6 +48,7 @@ export function PortfolioPage() {
         <h1 className="mt-4 text-4xl md:text-7xl font-bold tracking-tight">{title}</h1>
         {!missing && <>
           <p className="mt-5 text-lg text-zinc-600 max-w-2xl">{project?.client || descriptions[categorySlug]}</p>
+          {categorySlug === "podcast-production" && <a href="/book-podcast" className={cta + " mt-6"}>Book Podcast Studio →</a>}
           <div className="relative mt-10 rounded-[2rem] overflow-hidden">
             <img src={project?.image || category.image} alt={project ? project.title : categorySlug === "podcast-production" ? "Evoke Films podcast studio recording" : "Illustrative category cover"} className="w-full h-[280px] md:h-[480px] object-cover" />
             {!project && categorySlug !== "podcast-production" && <span className="absolute bottom-4 right-4 bg-black/70 text-white text-xs px-3 py-2 rounded-full">Illustrative cover</span>}
@@ -61,7 +62,7 @@ export function PortfolioPage() {
             {entries.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{entries.map(item => <a key={item.slug} href={"/projects/" + categorySlug + "/" + item.slug} className="block bg-white rounded-2xl overflow-hidden border border-black/10"><img src={item.image} alt={item.title} className="w-full aspect-video object-cover"/><div className="p-6"><h3 className="text-xl font-bold">{item.title}</h3><p className="text-zinc-500 mt-2">{item.client}</p><p className="text-red-500 mt-4">View Project →</p></div></a>)}</div> : <div className="rounded-[2rem] border border-black/10 bg-white p-10 text-center"><h3 className="text-2xl font-semibold">Project showcase coming soon</h3><p className="text-zinc-500 mt-3">Films and project galleries will be added here.</p></div>}
           </section>}
         </>}
-        <div className="mt-8 rounded-[2rem] bg-white border border-black/10 p-8 md:p-12 flex flex-wrap items-center justify-between gap-6"><h2 className="text-3xl font-bold">Ready to tell your story?</h2><a href="/#contact" className={cta}>Book a Similar Project</a></div>
+        <div className="mt-8 rounded-[2rem] bg-white border border-black/10 p-8 md:p-12 flex flex-wrap items-center justify-between gap-6"><h2 className="text-3xl font-bold">Ready to tell your story?</h2><a href={categorySlug === "podcast-production" ? "/book-podcast" : "/#contact"} className={cta}>{categorySlug === "podcast-production" ? "Book Podcast Studio" : "Book a Similar Project"}</a></div>
       </div>
       <footer className="border-t border-black/10 text-center py-8 text-sm text-zinc-500">© 2026 Evoke Films. Connect. Create. Collaborate.</footer>
     </main>

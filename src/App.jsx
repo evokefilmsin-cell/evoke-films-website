@@ -1,9 +1,11 @@
+import PodcastBooking from "./PodcastBooking";
 import { portfolio, PortfolioPage } from "./PortfolioPage";
 import { useState, useRef } from "react";
 
 export default function EvokeFilmsServicesWebsite() {
   const [status, setStatus] = useState("idle");
   const busy = useRef(false);
+  if (window.location.pathname.replace(/\/$/, "") === "/book-podcast") return <PodcastBooking />;
   if (window.location.pathname.startsWith("/projects/")) return <PortfolioPage />;
   const services = [
     {
@@ -53,6 +55,7 @@ export default function EvokeFilmsServicesWebsite() {
 
   <div className="hidden md:flex items-center gap-8 text-sm font-medium">
     <a href="#services" className="hover:text-red-500 transition relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-red-500 after:transition-all hover:after:w-full">Services</a>
+    <a href="/book-podcast" className="hover:text-red-500 transition">Book Podcast</a>
     <a href="#portfolio" className="hover:text-red-500 transition relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-red-500 after:transition-all hover:after:w-full">Portfolio</a>
     <a href="#about" className="hover:text-red-500 transition relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-red-500 after:transition-all hover:after:w-full">About</a>
     <a href="#contact" className="hover:text-red-500 transition relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-red-500 after:transition-all hover:after:w-full">Contact</a>
