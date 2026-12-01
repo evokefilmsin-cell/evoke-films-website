@@ -69,56 +69,38 @@ export default function EvokeFilmsServicesWebsite() {
 </a>
   </div>
 </nav>
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,59,59,0.18),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(255,59,59,0.08),transparent_35%)]" />
-
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-12 min-h-[85vh] py-16 lg:py-24 grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div className="max-w-2xl">
-
-<p className="text-sm uppercase tracking-[0.35em] text-red-500 mb-6">
-  Premium Video Production Studio
-</p>
-            <h1 className="text-[3.8rem] md:text-[5.5rem] lg:text-[6.5rem] font-bold leading-[0.9] tracking-[-0.05em] mb-8">
-  Cinematic
-  <span className="block text-red-500 italic">Stories</span>
-  <span className="block text-black">That Move Brands</span>
-</h1>
-
-            <p className="text-lg md:text-xl text-zinc-500 max-w-xl leading-9 mb-10">
-  Premium ad films, restaurant content, podcasts, and branded videos crafted to make your business unforgettable.
-</p>
-
-            <div className="flex flex-wrap items-center gap-5">
-              <a
-  href="#contact"
-  className="px-8 py-4 rounded-full bg-red-500 hover:bg-red-400 transition text-white font-semibold text-lg shadow-[0_20px_40px_rgba(255,59,59,0.25)] inline-flex items-center"
->
-  Book a Project
-</a>
-              <a
-  href="#portfolio"
-  className="px-8 py-4 rounded-full border border-black/10 bg-white hover:border-red-500 hover:text-red-500 transition text-lg font-medium shadow-sm inline-flex items-center"
->
-  View Portfolio
-</a>
+      <section className="relative overflow-hidden border-b border-black/10 bg-[#faf7f6]">
+        <style>{`
+          @keyframes evoke-float { 0%,100% { transform:translateY(-7px) rotate(-1deg); } 50% { transform:translateY(7px) rotate(1deg); } }
+          .evoke-orbit-card { animation:evoke-float 5s ease-in-out infinite; }
+          .evoke-orbit-card:hover,.evoke-orbit-card:focus-within { animation-play-state:paused; }
+          @media(prefers-reduced-motion:reduce){.evoke-orbit-card{animation:none}}
+        `}</style>
+        <div className="absolute inset-0 pointer-events-none" style={{background:"radial-gradient(ellipse at 50% 45%, #ffe1e1 0%, transparent 55%), radial-gradient(#d9c9c9 0.7px, transparent 0.7px)",backgroundSize:"100% 100%, 24px 24px"}}/>
+        <div className="relative max-w-7xl mx-auto px-4 md:px-10 pt-12 pb-12 text-center">
+          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-red-500 font-semibold">Premium Video Production Studio</p>
+          <div className="relative mx-auto w-full max-w-5xl h-[470px] md:h-[520px]">
+            <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {[[19,19],[81,19],[15,50],[85,50],[19,81],[81,81]].map(([x,y],i)=><path key={i} d={`M50 50 Q ${(50+x)/2} ${(50+y)/2+5} ${x} ${y}`} stroke="#a98e8e" strokeWidth="0.18" fill="none" vectorEffect="non-scaling-stroke" style={{strokeWidth:1.2}}/>)}
+            </svg>
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[42%] md:w-[36%] rounded-[2rem] bg-white border border-red-100 shadow-[0_20px_80px_rgba(255,59,59,0.2)] py-7 md:py-12 px-2">
+              <div className="font-black tracking-[-0.06em] text-[clamp(1.3rem,4.8vw,4rem)] leading-none"><span className="text-red-500">EVOKE</span><span>FILMS</span></div>
+              <p className="mt-3 text-[9px] md:text-xs tracking-widest uppercase text-zinc-500">Connect. Create. Collaborate.</p>
             </div>
+            {[
+              ["Commercial Films","🎬",19,19,"/projects/commercial-campaign"],
+              ["Corporate Videos","▣",81,19,"#services"],
+              ["Restaurant & Hospitality","🍽",15,50,"/projects/restaurant-launch"],
+              ["Social Media Reels","▶",85,50,"#services"],
+              ["Event Coverage","✦",19,81,"#services"],
+              ["Podcast Production","🎙",81,81,"/book-podcast"]
+            ].map(([name,icon,x,y,href],i)=><div key={name} className="absolute z-20 w-[29%] md:w-[23%]" style={{left:x+"%",top:y+"%",transform:"translate(-50%,-50%)"}}><a href={href} className="evoke-orbit-card group flex flex-col items-center justify-center gap-2 min-h-[90px] md:min-h-[120px] p-2 md:p-4 rounded-2xl border border-white bg-white/90 backdrop-blur-md shadow-[0_12px_35px_rgba(0,0,0,0.10)] hover:border-red-400 hover:shadow-xl transition" style={{animationDelay:`-${i*0.7}s`}}><span aria-hidden="true" className="text-2xl md:text-4xl text-red-500">{icon}</span><span className="text-[10px] sm:text-sm md:text-base font-semibold leading-tight group-hover:text-red-500">{name}</span></a></div>)}
           </div>
-
-          <div className="relative lg:pl-8 lg:-mt-8">
-  <div className="absolute -top-10 -right-10 w-64 h-64 bg-red-500/20 blur-[100px] rounded-full" />
-            <div className="group relative aspect-[4/3] lg:aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-black/10 bg-white shadow-[0_40px_100px_rgba(0,0,0,0.18)] rotate-[-2deg] hover:rotate-0 transition duration-700">
-              <img
-  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop"
-  alt="Film production studio"
-  className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-/>
-<div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-            </div>
-
-            <div className="absolute -bottom-10 -left-10 bg-white/70 backdrop-blur-xl border border-white/60 rounded-[2rem] px-7 py-6 shadow-[0_30px_80px_rgba(0,0,0,0.15)]">
-  <p className="text-3xl font-bold text-red-500">100+</p>
-  <p className="text-sm text-zinc-500 mt-1">Projects Delivered</p>
-</div>
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight">Cinematic stories <span className="text-red-500 italic">that move brands.</span></h1>
+          <p className="text-zinc-500 mt-4 max-w-xl mx-auto">From commercial films to podcasts, we bring your ideas to life.</p>
+          <div className="flex flex-wrap justify-center gap-4 mt-7">
+            <a href="#contact" className="px-7 py-3 rounded-full bg-red-500 text-white font-semibold hover:bg-red-600 transition shadow-lg">Book a Project</a>
+            <a href="#portfolio" className="px-7 py-3 rounded-full bg-white border border-black/10 font-semibold hover:text-red-500 transition">View Portfolio</a>
           </div>
         </div>
       </section>
