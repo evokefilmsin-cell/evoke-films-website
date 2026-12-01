@@ -137,7 +137,7 @@ export default function EvokeFilmsServicesWebsite() {
         <div className="evoke-client-window overflow-hidden" tabIndex={0} aria-label="Client names, scrolling showcase">
           <div className="evoke-client-track flex w-max">
             {[0,1].map(copy => <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className={`flex shrink-0 ${copy ? "evoke-client-copy" : ""}`}>
-              {["Wizcraft","Brown Bear Bakers","Wild Waters","Vivaha Bhojanambu","Government of Telangana","Government of Andhra Pradesh","Barkaas","Telangana Gaddar Film Awards (TGFA)"].map(name => <li key={name} className="w-52 md:w-64 px-6 h-24 flex items-center justify-center text-center text-zinc-500 hover:text-red-500 transition-colors font-semibold text-lg md:text-xl">{name}</li>)}
+              {[["Wizcraft","wizcraft"],["Brown Bear Bakers","brown-bear"],["Wild Waters","wild-waters"],["Vivaha Bhojanambu","vivaha-bhojanambu"],["Government of Telangana","telangana"],["Government of Andhra Pradesh","andhra-pradesh"],["Barkaas","barkaas"],["Telangana Gaddar Film Awards (TGFA)","tgfa"],["Gandikota Utsavalu","gandikota-utsavalu"]].map(([name,slug]) => <li key={slug} className="group w-52 md:w-64 px-6 py-3 min-h-40 flex flex-col gap-3 items-center justify-center text-center text-zinc-500 hover:text-red-500 transition-colors font-semibold text-sm md:text-base"><img src={`/clients/${slug}.png`} alt="" onError={event => { event.currentTarget.hidden = true; }} className="h-20 w-36 object-contain grayscale group-hover:grayscale-0 transition duration-300" style={{maxWidth:"100%"}}/><span>{name}</span></li>)}
             </ul>)}
           </div>
         </div>
