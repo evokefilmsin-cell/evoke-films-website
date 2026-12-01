@@ -126,6 +126,7 @@ export default function EvokeFilmsServicesWebsite() {
 
       {/* Services */}
       <section id="services" className="relative overflow-hidden bg-[#111114] text-white py-20 md:py-28">
+  <style>{`#services .service-row{display:flex;flex-direction:column;gap:16px;margin-bottom:48px} #services .service-image{display:block;width:100%;min-width:0;aspect-ratio:16/10} #services .service-copy{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:break-word} @media(min-width:768px){#services .service-row{flex-direction:row;align-items:center;gap:0;margin-bottom:80px} #services .service-row.reverse{flex-direction:row-reverse} #services .service-image{flex:0 0 65%;width:65%;aspect-ratio:16/10} #services .service-copy{flex:0 0 40%;width:40%;margin-left:-5%} #services .service-row.reverse .service-copy{margin-left:0;margin-right:-5%}}`}</style>
   <div className="max-w-7xl mx-auto px-6 lg:px-12">
     <p className="text-red-400 uppercase tracking-[.3em] text-xs mb-5">Our Services</p>
     <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-5">Ideas into <span className="text-red-500 italic">impact.</span></h2>
@@ -133,15 +134,15 @@ export default function EvokeFilmsServicesWebsite() {
     {services.map((service,i)=>{
       const images=["https://images.unsplash.com/photo-1485846234645-a62644f84728","https://images.unsplash.com/photo-1497366754035-f200968a6e72","https://images.unsplash.com/photo-1517248135467-4c7edcad34c4","https://images.unsplash.com/photo-1516321318423-f06f85e504b3","https://images.unsplash.com/photo-1506157786151-b8491531f063","/podcast-hero.png"];
       const links=["/projects/commercial-campaign","#contact","/projects/restaurant-launch","#contact","#contact","/book-podcast"];
-      return <article key={service.title} className={`group relative grid md:grid-cols-12 items-center gap-5 md:gap-0 mb-12 md:mb-24 ${i%2?"md:pl-16":"md:pr-16"}`}>
-        <a href={links[i]} className={`relative overflow-hidden rounded-[2rem] aspect-[16/10] md:aspect-[16/9] bg-zinc-800 block ${i%2?"md:col-start-5 md:col-span-8 md:row-start-1":"md:col-span-8 md:row-start-1"}`}>
+      return <article key={service.title} className={`group relative service-row ${i%2?"reverse":""}`}>
+        <a href={links[i]} className="service-image relative overflow-hidden rounded-[2rem] bg-zinc-800">
           <img src={images[i]+(i===5?"":"?auto=format&fit=crop&w=1200&q=80")} alt="" loading="lazy" className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700 motion-reduce:transition-none motion-reduce:transform-none"/>
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"/>
           
         </a>
-        <div className={`relative z-10 md:row-start-1 bg-[#1c1c20]/95 backdrop-blur-lg border border-white/10 rounded-3xl p-6 md:p-9 shadow-2xl ${i%2?"md:col-start-1 md:col-span-5 md:-mr-12":"md:col-start-8 md:col-span-5 md:-ml-12"}`}>
+        <div className="service-copy relative z-10 bg-[#1c1c20]/95 backdrop-blur-lg border border-white/10 rounded-3xl p-6 md:p-9 shadow-2xl">
           
-          <h3 className="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">{service.title}</h3>
+          <h3 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4">{service.title}</h3>
           <p className="text-zinc-400 leading-relaxed mb-6">{service.description}</p>
           <a href={links[i]} className="inline-flex items-center gap-3 text-red-400 font-medium hover:text-white transition">{i===5?"Book studio":i===0||i===2?"Explore work":"Start a project"} <span aria-hidden="true">↗</span></a>
         </div>
