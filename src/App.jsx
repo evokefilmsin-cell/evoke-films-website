@@ -125,45 +125,36 @@ export default function EvokeFilmsServicesWebsite() {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-32">
-  <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="max-w-2xl mb-14">
-          <p className="text-orange-400 uppercase tracking-[0.3em] text-sm mb-4">
-            Our Services
-          </p>
-          <h2 className="text-[2.8rem] md:text-[4rem] font-bold leading-[1] tracking-[-0.03em] mb-6">
-  What We
-  <span className="block text-red-500 italic">Create</span>
-</h2>
-          <p className="text-zinc-500 text-lg md:text-xl leading-9 max-w-xl">
-  From cinematic brand films to podcasts and restaurant content, we create visuals designed to make people stop and remember.
-</p>
-   </div>
-</div>
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 mt-16">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className={`group relative rounded-[2rem] border border-black/10 bg-white p-8 md:p-10 hover:-translate-y-3 hover:border-red-500/20 transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_25px_60px_rgba(255,59,59,0.08)] overflow-hidden ${
-  services.indexOf(service) % 2 === 1 ? 'md:translate-y-8' : ''
-}`}
-            >
-              <div className="absolute top-6 right-6 text-[5rem] font-bold text-black/[0.03] leading-none">
-  0{services.indexOf(service) + 1}
-</div>
-              <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mb-8 text-xl font-bold">
-  0{services.indexOf(service) + 1}
-</div>
-<div className="w-12 h-[2px] bg-gradient-to-r from-red-500 to-transparent mb-6" />
-              <h3 className="text-2xl font-semibold mb-4 group-hover:text-red-500 transition">
-                {service.title}
-              </h3>
-
-              <p className="text-zinc-500 leading-8 text-lg">{service.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <section id="services" className="relative overflow-hidden bg-[#111114] text-white py-20 md:py-28">
+  <style>{`
+    @keyframes evoke-service-scan { 0%,100% { transform:translateY(-24px); opacity:.25; } 50% { transform:translateY(24px); opacity:.85; } }
+    .evoke-service-scan { animation:evoke-service-scan 5s ease-in-out infinite; }
+    @media(prefers-reduced-motion:reduce){.evoke-service-scan{animation:none}}
+  `}</style>
+  <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{backgroundImage:"radial-gradient(ellipse at 85% 0%,rgba(255,45,65,.14),transparent 45%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)",backgroundSize:"100% 100%,40px 40px,40px 40px"}}/>
+  <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div><p className="flex items-center gap-3 text-xs uppercase tracking-[.3em] text-red-400 mb-5"><span className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_16px_#ff3040]"/>Our Services / 01—06</p>
+      <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-none">What we <span className="text-red-500 italic">create.</span></h2></div>
+      <p className="max-w-sm text-zinc-400 leading-relaxed">Strategy, storytelling and production. Six creative capabilities, one connected vision.</p>
+    </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {services.map((service,i)=>{
+        const tags=["BRAND / ADVERTISING","BUSINESS / STORYTELLING","FOOD / EXPERIENCE","SOCIAL / SHORT FORM","LIVE / EXPERIENCES","STUDIO / CONVERSATIONS"];
+        const links=["/projects/commercial-campaign","#contact","/projects/restaurant-launch","#contact","#contact","/book-podcast"];
+        const paths=["M20 40h90v55H20z M110 55l35-18v60l-35-18 M32 28h55 M38 110h55","M25 100V65h22v35 M60 100V42h22v58 M95 100V20h22v80 M15 110h120 M20 55l38-25 38 4 30-22","M75 22a48 48 0 1 0 0 96 48 48 0 1 0 0-96 M75 40a30 30 0 1 0 0 60 30 30 0 1 0 0-60 M8 20v90 M142 20v90","M49 12h52v116H49z M66 45l25 15-25 15z M63 116h24 M15 35h20 M115 90h20","M20 105h110 M30 105V45h90v60 M20 45l55-32 55 32 M50 105V65h50v40 M10 20l15 10 M140 20l-15 10","M59 20a16 16 0 0 1 32 0v43a16 16 0 0 1-32 0z M45 56v9a30 30 0 0 0 60 0v-9 M75 95v25 M50 120h50 M15 50v20 M25 38v44 M125 38v44 M135 50v20"];
+        return <a key={service.title} href={links[i]} className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#222226] to-[#151518] p-6 md:p-8 min-h-[300px] hover:border-red-500/60 hover:shadow-[0_0_40px_rgba(255,45,65,.12)] transition-all duration-300 ${i===0||i===5?"lg:col-span-2":""}`}>
+          <div className="relative z-10 flex items-center justify-between"><span className="text-[10px] tracking-[.18em] text-zinc-400">{tags[i]}</span><span className="text-xs font-mono text-red-400">0{i+1}</span></div>
+          <div aria-hidden="true" className="relative h-32 my-3 overflow-hidden">
+            <svg viewBox="0 0 150 140" className="absolute h-full w-full text-red-400 opacity-80 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="75" cy="70" r="64" strokeOpacity=".15" strokeDasharray="3 6"/><circle cx="75" cy="70" r="51" strokeOpacity=".15"/><path d={paths[i]}/><path d="M0 70H150" className="evoke-service-scan" strokeOpacity=".35" strokeDasharray="4 5" style={{animationDelay:`-${i*.6}s`}}/></svg>
+          </div>
+          <div className="relative z-10"><h3 className="text-xl md:text-2xl font-semibold mb-3">{service.title}</h3><p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-lg">{service.description}</p><span className="inline-flex items-center gap-2 text-sm text-red-400 mt-5 font-medium">{i===5?"Book studio":i===0||i===2?"Explore work":"Start a project"} <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform">↗</span></span></div>
+        </a>
+      })}
+    </div>
+    <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/10 pt-7"><p className="text-sm text-zinc-400">Have something different in mind? Let's create it together.</p><a href="#contact" className="rounded-full bg-red-500 hover:bg-red-600 transition px-6 py-3 text-sm font-semibold text-white">Discuss your project ↗</a></div>
+  </div>
+</section>
 {/* Portfolio Preview */}
 <section id="portfolio" className="py-32 bg-[#faf7f6]">
   <div className="max-w-7xl mx-auto px-6 lg:px-12">
