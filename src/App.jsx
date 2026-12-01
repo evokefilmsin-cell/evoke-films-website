@@ -123,6 +123,26 @@ export default function EvokeFilmsServicesWebsite() {
         </div>
       </section>
 
+      <section aria-labelledby="client-heading" className="bg-white border-b border-black/10 py-14 md:py-20 overflow-hidden">
+        <style>{`
+          @keyframes evoke-client-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+          .evoke-client-track { animation: evoke-client-scroll 42s linear infinite; }
+          .evoke-client-window:hover .evoke-client-track, .evoke-client-window:focus-within .evoke-client-track { animation-play-state: paused; }
+          @media (prefers-reduced-motion: reduce) { .evoke-client-track { animation: none; } .evoke-client-copy { display: none !important; } .evoke-client-window { overflow-x: auto; } }
+        `}</style>
+        <div className="max-w-7xl mx-auto px-6 text-center mb-10">
+          <p className="text-red-500 text-xs uppercase tracking-[0.25em] mb-3">Our collaborations</p>
+          <h2 id="client-heading" className="text-2xl md:text-4xl font-semibold tracking-tight">Brands &amp; Organisations We've Worked With</h2>
+        </div>
+        <div className="evoke-client-window overflow-hidden" tabIndex={0} aria-label="Client names, scrolling showcase">
+          <div className="evoke-client-track flex w-max">
+            {[0,1].map(copy => <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className={`flex shrink-0 ${copy ? "evoke-client-copy" : ""}`}>
+              {["Wizcraft","Brown Bear Bakers","Wild Waters","Vivaha Bhojanambu","Government of Telangana","Government of Andhra Pradesh","Barkaas","Telangana Gaddar Film Awards (TGFA)"].map(name => <li key={name} className="w-52 md:w-64 px-6 h-24 flex items-center justify-center text-center text-zinc-500 hover:text-red-500 transition-colors font-semibold text-lg md:text-xl">{name}</li>)}
+            </ul>)}
+          </div>
+        </div>
+      </section>
+
       {/* Services */}
       <section id="services" className="py-32">
   <div className="max-w-7xl mx-auto px-6 lg:px-12">
