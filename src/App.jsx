@@ -69,39 +69,38 @@ export default function EvokeFilmsServicesWebsite() {
 </a>
   </div>
 </nav>
-      <section className="relative overflow-hidden border-b border-black/10 bg-[#faf7f6]">
+      <section className="relative overflow-hidden bg-[#111113] text-white">
         <style>{`
-          @keyframes evoke-float { 0%,100% { transform:translateY(-7px) rotate(-1deg); } 50% { transform:translateY(7px) rotate(1deg); } }
-          .evoke-orbit-card { animation:evoke-float 5s ease-in-out infinite; }
-          .evoke-orbit-card:hover,.evoke-orbit-card:focus-within { animation-play-state:paused; }
-          @media(prefers-reduced-motion:reduce){.evoke-orbit-card{animation:none}}
+          @keyframes evoke-drift { 0%,100% {transform:translateY(-6px) rotate(-3deg)} 50% {transform:translateY(7px) rotate(3deg)} }
+          .evoke-object {animation:evoke-drift 6s ease-in-out infinite;transition:filter .3s}
+          .evoke-object:hover,.evoke-object:focus-visible {animation-play-state:paused;filter:brightness(1.3)}
+          @media(prefers-reduced-motion:reduce){.evoke-object{animation:none}}
         `}</style>
-        <div className="absolute inset-0 pointer-events-none" style={{background:"radial-gradient(ellipse at 50% 45%, #ffe1e1 0%, transparent 55%), radial-gradient(#d9c9c9 0.7px, transparent 0.7px)",backgroundSize:"100% 100%, 24px 24px"}}/>
-        <div className="relative max-w-7xl mx-auto px-4 md:px-10 pt-12 pb-12 text-center">
-          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-red-500 font-semibold">Premium Video Production Studio</p>
-          <div className="relative mx-auto w-full max-w-5xl h-[470px] md:h-[520px]">
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              {[[19,19],[81,19],[15,50],[85,50],[19,81],[81,81]].map(([x,y],i)=><path key={i} d={`M50 50 Q ${(50+x)/2} ${(50+y)/2+5} ${x} ${y}`} stroke="#a98e8e" strokeWidth="0.18" fill="none" vectorEffect="non-scaling-stroke" style={{strokeWidth:1.2}}/>)}
+        <div className="absolute inset-0 pointer-events-none" style={{background:"radial-gradient(ellipse at 50% 48%, #492025 0%, #19171b 40%, #111113 72%)"}}/>
+        <div className="relative max-w-7xl mx-auto px-5 pt-10 pb-12 text-center">
+          <p className="text-[10px] md:text-xs uppercase tracking-[0.4em] text-red-400">Independent creative production studio · Hyderabad</p>
+          <div className="relative mx-auto max-w-6xl h-[490px] md:h-[590px]">
+            <svg viewBox="0 0 1000 600" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+              <ellipse cx="500" cy="300" rx="320" ry="205" fill="none" stroke="#ffffff" strokeOpacity=".07" strokeDasharray="3 9"/>
+              <ellipse cx="500" cy="300" rx="235" ry="145" fill="none" stroke="#ffffff" strokeOpacity=".06"/>
+              {[[220,100],[780,100],[130,300],[870,300],[220,500],[780,500]].map(([x,y],i)=><g key={i}><path d={`M500 300 Q ${(500+x)/2+30} ${(300+y)/2-35} ${x} ${y}`} fill="none" stroke="#ff4655" strokeOpacity=".65" strokeWidth="1.2" vectorEffect="non-scaling-stroke"/><circle cx={x} cy={y} r="3" fill="#ff4655"/></g>)}
             </svg>
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[42%] md:w-[36%] rounded-[2rem] bg-white border border-red-100 shadow-[0_20px_80px_rgba(255,59,59,0.2)] py-7 md:py-12 px-2">
-              <div className="font-black tracking-[-0.06em] text-[clamp(1.3rem,4.8vw,4rem)] leading-none"><span className="text-red-500">EVOKE</span><span>FILMS</span></div>
-              <p className="mt-3 text-[9px] md:text-xs tracking-widest uppercase text-zinc-500">Connect. Create. Collaborate.</p>
+            <div className="absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[65%] md:w-[52%] pointer-events-none">
+              <p className="text-[9px] md:text-xs tracking-[.45em] uppercase text-zinc-400 mb-4">Everything begins here</p>
+              <h1 className="font-black leading-[.82] tracking-[-.085em] text-[clamp(2.6rem,9vw,8rem)]" style={{textShadow:"0 5px 0 #78242c,0 16px 40px #000"}}><span className="text-red-500">EVOKE</span><span className="block text-white" style={{textShadow:"0 5px 0 #666,0 16px 40px #000"}}>FILMS</span></h1>
+              <p className="mt-6 text-[9px] md:text-xs tracking-[.2em] uppercase text-zinc-400">Connect. Create. Collaborate.</p>
             </div>
             {[
-              ["Commercial Films","🎬",19,19,"/projects/commercial-campaign"],
-              ["Corporate Videos","▣",81,19,"#services"],
-              ["Restaurant & Hospitality","🍽",15,50,"/projects/restaurant-launch"],
-              ["Social Media Reels","▶",85,50,"#services"],
-              ["Event Coverage","✦",19,81,"#services"],
-              ["Podcast Production","🎙",81,81,"/book-podcast"]
-            ].map(([name,icon,x,y,href],i)=><div key={name} className="absolute z-20 w-[29%] md:w-[23%]" style={{left:x+"%",top:y+"%",transform:"translate(-50%,-50%)"}}><a href={href} className="evoke-orbit-card group flex flex-col items-center justify-center gap-2 min-h-[90px] md:min-h-[120px] p-2 md:p-4 rounded-2xl border border-white bg-white/90 backdrop-blur-md shadow-[0_12px_35px_rgba(0,0,0,0.10)] hover:border-red-400 hover:shadow-xl transition" style={{animationDelay:`-${i*0.7}s`}}><span aria-hidden="true" className="text-2xl md:text-4xl text-red-500">{icon}</span><span className="text-[10px] sm:text-sm md:text-base font-semibold leading-tight group-hover:text-red-500">{name}</span></a></div>)}
+              ["Commercial Films","/projects/commercial-campaign",22,16.7,"M12 27h76v54H12z M12 27l-4-17 75-9 5 17z M25 8l10 13 M48 5l10 13 M71 2l10 13 M22 44h56 M22 57h38"],
+              ["Corporate Videos","#services",78,16.7,"M10 25h80v50H10z M37 75v12 M63 75v12 M27 87h46 M25 61l15-17 13 9 22-19"],
+              ["Restaurant Content","/projects/restaurant-launch",13,50,"M8 66h84 M16 62a34 34 0 0 1 68 0 M50 28v-9 M44 19h12 M12 72h76"],
+              ["Social Media Reels","#services",87,50,"M30 6h40v88H30z M45 14h10 M43 84h14 M43 34l18 13-18 13z"],
+              ["Event Coverage","#services",22,83.3,"M12 76h76 M18 70V20h64v50 M18 20l64 50 M82 20L18 70 M30 32h40 M30 60h40 M50 10v10"],
+              ["Podcast Production","/book-podcast",78,83.3,"M38 10h24v45a12 12 0 0 1-24 0z M28 46v9a22 22 0 0 0 44 0v-9 M50 77v14 M34 91h32 M38 25h24 M38 35h24"]
+            ].map(([name,href,x,y,path],i)=><div key={name} className="absolute z-20 w-[27%] md:w-[22%]" style={{left:x+"%",top:y+"%",transform:"translate(-50%,-50%)"}}><a href={href} className="evoke-object group block focus-visible:outline focus-visible:outline-red-400 rounded-lg" style={{animationDelay:`-${i*.9}s`}}><svg viewBox="0 0 100 100" className="mx-auto w-14 h-14 md:w-28 md:h-28 overflow-visible" aria-hidden="true" style={{filter:"drop-shadow(5px 9px 0 #09090a) drop-shadow(0 0 12px #ff465544)"}}><path d={path} fill="#242429" stroke="#e5e5e5" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/><circle cx="88" cy="12" r="3" fill="#ff4655"/></svg><span className="block mt-2 text-[10px] md:text-sm font-medium tracking-wide text-zinc-300 group-hover:text-red-400">{name}</span></a></div>)}
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight">Cinematic stories <span className="text-red-500 italic">that move brands.</span></h1>
-          <p className="text-zinc-500 mt-4 max-w-xl mx-auto">From commercial films to podcasts, we bring your ideas to life.</p>
-          <div className="flex flex-wrap justify-center gap-4 mt-7">
-            <a href="#contact" className="px-7 py-3 rounded-full bg-red-500 text-white font-semibold hover:bg-red-600 transition shadow-lg">Book a Project</a>
-            <a href="#portfolio" className="px-7 py-3 rounded-full bg-white border border-black/10 font-semibold hover:text-red-500 transition">View Portfolio</a>
-          </div>
+          <p className="text-xl md:text-3xl font-light tracking-tight">One studio. <span className="text-red-400">Infinite ways to tell a story.</span></p>
+          <div className="flex flex-wrap justify-center gap-4 mt-7"><a href="#contact" className="px-7 py-3 rounded-full bg-red-500 text-white font-semibold hover:bg-red-600 transition">Start a Project</a><a href="#portfolio" className="px-7 py-3 rounded-full border border-white/30 hover:border-red-400 transition">Explore Our Work</a></div>
         </div>
       </section>
 
