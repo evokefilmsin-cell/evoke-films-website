@@ -64,7 +64,7 @@ export function PortfolioPage() {
         </>}
         <div className="mt-8 rounded-[2rem] bg-white border border-black/10 p-8 md:p-12 flex flex-wrap items-center justify-between gap-6"><h2 className="text-3xl font-bold">Ready to tell your story?</h2><a href={categorySlug === "podcast-production" ? "/book-podcast" : "/#contact"} className={cta}>{categorySlug === "podcast-production" ? "Book Podcast Studio" : "Book a Similar Project"}</a></div>
       </div>
-      <footer className="border-t border-black/10 text-center py-8 text-sm text-zinc-500">© 2026 Evoke Films. Connect. Create. Collaborate.</footer>
+      <footer className="border-t border-black/10 text-center py-8 text-sm text-zinc-500"><div className="mb-4"><a href="https://www.instagram.com/evokefilmsindia/" target="_blank" rel="noopener noreferrer" aria-label="Evoke Films on Instagram (opens in new tab)" className="inline-flex items-center gap-2 hover:text-red-500 transition"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></div>© 2026 Evoke Films. Connect. Create. Collaborate.</footer>
     </main>
   );
 }
