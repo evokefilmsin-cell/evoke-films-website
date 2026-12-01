@@ -127,9 +127,9 @@ export default function EvokeFilmsServicesWebsite() {
       {/* Services */}
       <section id="services" className="relative overflow-hidden bg-[#111114] text-white py-20 md:py-28">
   <div className="max-w-7xl mx-auto px-6 lg:px-12">
-    <p className="text-red-400 uppercase tracking-[.3em] text-xs mb-5">Our creative capabilities</p>
+    <p className="text-red-400 uppercase tracking-[.3em] text-xs mb-5">Our Services</p>
     <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-5">Ideas into <span className="text-red-500 italic">impact.</span></h2>
-    <p className="text-zinc-400 max-w-xl mb-16">Six creative capabilities. One connected vision.</p>
+    <p className="text-zinc-400 max-w-xl mb-16">Creative storytelling. One connected vision.</p>
     {services.map((service,i)=>{
       const images=["https://images.unsplash.com/photo-1485846234645-a62644f84728","https://images.unsplash.com/photo-1497366754035-f200968a6e72","https://images.unsplash.com/photo-1517248135467-4c7edcad34c4","https://images.unsplash.com/photo-1516321318423-f06f85e504b3","https://images.unsplash.com/photo-1506157786151-b8491531f063","/podcast-hero.png"];
       const links=["/projects/commercial-campaign","#contact","/projects/restaurant-launch","#contact","#contact","/book-podcast"];
@@ -137,10 +137,10 @@ export default function EvokeFilmsServicesWebsite() {
         <a href={links[i]} className={`relative overflow-hidden rounded-[2rem] aspect-[16/10] md:aspect-[16/9] bg-zinc-800 block ${i%2?"md:col-start-5 md:col-span-8 md:row-start-1":"md:col-span-8 md:row-start-1"}`}>
           <img src={images[i]+(i===5?"":"?auto=format&fit=crop&w=1200&q=80")} alt="" loading="lazy" className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700 motion-reduce:transition-none motion-reduce:transform-none"/>
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"/>
-          <span className="absolute bottom-4 left-6 text-white/80 font-mono text-xs tracking-widest">EVOKE / 0{i+1}</span>
+          
         </a>
         <div className={`relative z-10 md:row-start-1 bg-[#1c1c20]/95 backdrop-blur-lg border border-white/10 rounded-3xl p-6 md:p-9 shadow-2xl ${i%2?"md:col-start-1 md:col-span-5 md:-mr-12":"md:col-start-8 md:col-span-5 md:-ml-12"}`}>
-          <span className="text-red-400 font-mono text-xs tracking-widest">CAPABILITY / 0{i+1}</span>
+          
           <h3 className="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">{service.title}</h3>
           <p className="text-zinc-400 leading-relaxed mb-6">{service.description}</p>
           <a href={links[i]} className="inline-flex items-center gap-3 text-red-400 font-medium hover:text-white transition">{i===5?"Book studio":i===0||i===2?"Explore work":"Start a project"} <span aria-hidden="true">↗</span></a>
